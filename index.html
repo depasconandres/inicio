@@ -1698,6 +1698,10 @@ h2,h3{word-spacing:normal!important;}
 @media (max-width:760px){.hero .sub-main .epic{font-size:max(14px,min(17px,calc((100vw - 48px)/20.8)))!important;}}
 /* Ronda 02.12 r: botón fijo en compu visible también sobre fondos oscuros */
 @media (min-width:761px){.sticky-cta .btn{box-shadow:0 0 0 1px rgba(255,255,255,.28),0 12px 28px rgba(15,23,42,.30)!important;}}
+
+/* Ronda 78: sin scroll horizontal (barra de desplazamiento de Windows + 100vw) */
+html{overflow-x:hidden}
+@supports (overflow-x:clip){html{overflow-x:clip}}
 </style>
 </head>
 <body>
