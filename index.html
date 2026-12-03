@@ -1702,6 +1702,25 @@ h2,h3{word-spacing:normal!important;}
 /* Ronda 78: sin scroll horizontal (barra de desplazamiento de Windows + 100vw) */
 html{overflow-x:hidden}
 @supports (overflow-x:clip){html{overflow-x:clip}}
+
+/* Ronda 79: escritorio crece por escalones (laptop igual) + reseñas más anchas */
+@media (min-width:1024px){
+  #ti-slot{position:relative;left:50%;transform:translateX(-50%);width:max(100%,min(calc(100vw - 48px),1280px));}
+}
+@media (min-width:1440px){
+  .wrap,.dca-bar,.hero{max-width:1200px;}
+  .dca-foot-top,.dca-foot-bar{max-width:1152px;}
+  .hero{grid-template-columns:minmax(0,1fr) 440px;}
+  .hero h1{font-size:50px!important;max-width:700px!important;}
+  .hero .avatar{width:260px!important;height:260px!important;}
+}
+@media (min-width:1800px){
+  .wrap,.dca-bar,.hero{max-width:1280px;}
+  .dca-foot-top,.dca-foot-bar{max-width:1232px;}
+  .hero{grid-template-columns:minmax(0,1fr) 480px;}
+  .hero h1{font-size:54px!important;max-width:760px!important;}
+  .hero .avatar{width:280px!important;height:280px!important;}
+}
 </style>
 </head>
 <body>
@@ -2150,10 +2169,11 @@ document.addEventListener('click',function(e){
   var bar=document.getElementById('sticky-cta'),sv=document.querySelector('#servicios .svc-grid')||document.getElementById('servicios'),cta=document.querySelector('.hero .cta-row .btn-primary'),wa=document.querySelector('.dca-wa');
   if(!bar||!sv||!cta||!('IntersectionObserver' in window))return;
   document.body.classList.add('has-sticky');
-  var gone=false,svc=false,foot=false;
-  function upd(){var on=gone&&!svc&&!foot;bar.classList.toggle('is-on',on);bar.setAttribute('aria-hidden',on?'false':'true');var a=bar.querySelector('a');if(a)a.tabIndex=on?0:-1;}
+  var gone=false,svc=false,foot=false,ft=false,fe=document.querySelector('.dca-footer');
+  function upd(){var on=gone&&!svc&&!foot&&!ft;bar.classList.toggle('is-on',on);bar.setAttribute('aria-hidden',on?'false':'true');var a=bar.querySelector('a');if(a)a.tabIndex=on?0:-1;}
   new IntersectionObserver(function(e){var r=e[0];gone=!r.isIntersecting&&r.boundingClientRect.bottom<0;upd();}).observe(cta);
   new IntersectionObserver(function(e){svc=e[0].isIntersecting;upd();},{threshold:0.15}).observe(sv);
+  if(fe)new IntersectionObserver(function(e){ft=e[0].isIntersecting;upd();}).observe(fe);
   if(wa)new IntersectionObserver(function(e){foot=e[0].isIntersecting;upd();},{rootMargin:'0px 0px -12% 0px',threshold:0.35}).observe(wa);
 })();
 </script>
