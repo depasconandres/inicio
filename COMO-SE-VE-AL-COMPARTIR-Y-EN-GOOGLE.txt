@@ -35,7 +35,7 @@ Imagen:       og-inicio-v2-1200x630.jpg  (1200 x 630, está en este repo. Nombre
               a propósito: WhatsApp guarda la imagen vieja si se usa el mismo nombre)
 Texto alt:    Andrés Velarde, asesor e inversionista de Depas con Andres
 Título:       Depas con Andres | Alguien de tu lado para tu depa
-Descripción:  Asesorías para comprar tu depa, ayuda para alquilarlo o venderlo y mi app creditohipotecar.io, con números claros.
+Descripción:  Te ayudo a comprar, invertir, alquilar o vender tu depa. Te recomiendo lo que yo haría.
 Twitter/X:    tarjeta "summary_large_image" (misma imagen y textos)
 
 =====================================================================
