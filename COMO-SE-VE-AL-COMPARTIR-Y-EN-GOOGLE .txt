@@ -1,0 +1,64 @@
+PÁGINA: INICIO (depasconandres.com)
+CÓMO SE VE AL COMPARTIR Y EN GOOGLE – instrucciones para WordPress
+Actualizado: 2/12/2026
+
+=====================================================================
+1. FAVICON (icono de la pestaña y del iPhone)
+=====================================================================
+Apariencia → Personalizar → Identidad del sitio → Icono del sitio
+Subir: icono-sitio-512.png (está en este repo: cuadro azul con la casita blanca
+ gruesa, el mismo diseño de favicon.ico). Reemplaza al logo-depas-con-andres-512.png
+ que está puesto hoy (se veía como un cuadro blanco con la casita delgada).
+WordPress genera el favicon y el icono de iPhone para toda la web.
+
+=====================================================================
+2. AJUSTES → GENERALES
+=====================================================================
+Título del sitio:  Depas con Andres
+Descripción corta: Alguien de tu lado para comprar, alquilar o vender tu depa
+
+=====================================================================
+3. GOOGLE (Yoast / Rank Math → editar la página Inicio)
+=====================================================================
+Título SEO:
+Andrés Velarde | Asesor inmobiliario en Lima · Depas con Andres
+(Cambiado el 6 dic 2026. Antes: "Depas con Andres | Alguien de tu lado para comprar, alquilar o vender tu depa")
+
+Meta descripción:
+Andrés Velarde, asesor inmobiliario, inversionista y creador en Lima. Te ayudo a comprar, invertir, alquilar o vender tu depa con números claros.
+
+URL canónica: https://depasconandres.com/
+
+=====================================================================
+4. AL COMPARTIR – WhatsApp / Facebook / LinkedIn (pestaña "Social")
+=====================================================================
+Imagen:       og-inicio-v2-1200x630.jpg  (1200 x 630, está en este repo. Nombre nuevo
+              a propósito: WhatsApp guarda la imagen vieja si se usa el mismo nombre)
+Texto alt:    Andrés Velarde, asesor e inversionista de Depas con Andres
+Título:       Depas con Andres | Alguien de tu lado para tu depa
+Descripción:  Te ayudo a comprar, invertir, alquilar o vender tu depa. Te recomiendo lo que yo haría.
+Twitter/X:    tarjeta "summary_large_image" (misma imagen y textos)
+
+=====================================================================
+5. QUE NO QUEDE DOBLE ⚠️
+=====================================================================
+El index.html YA TRAE todo esto en el <head>.
+- Si se pone en el plugin: borrar del HTML las líneas <title>,
+  <meta name="description">, <meta property="og:..."> y
+  <meta name="twitter:...">.
+- Si NO hay plugin SEO: no instalar ninguno, dejar el <head> tal cual.
+- El bloque <script type="application/ld+json"> (JSON-LD) SE QUEDA:
+  le dice a Google quién es Andrés, el registro MVCS 06195-PN-MVCS,
+  teléfono, redes y la asesoría. En el plugin, desactivar su "schema"
+  para esta página para que no salga doble.
+
+=====================================================================
+6. PROBAR
+=====================================================================
+1. Vista al compartir: developers.facebook.com/tools/debug
+   → pegar https://depasconandres.com → "Volver a extraer"
+   (así WhatsApp/Facebook actualizan la imagen)
+2. Google: search.google.com/test/rich-results
+3. Search Console → Inspección de URL → Solicitar indexación
+4. Ver código fuente: un solo <title>, una sola description,
+   un solo og:image.
