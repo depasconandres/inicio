@@ -1,6 +1,6 @@
 PÁGINA: INICIO (depasconandres.com)
 CÓMO SE VE AL COMPARTIR Y EN GOOGLE – instrucciones para WordPress
-Actualizado: 2/12/2026
+Actualizado: 10/12/2026 (textos para Google aprobados el 10 dic y plugin SEOPress)
 
 =====================================================================
 1. FAVICON (icono de la pestaña y del iPhone)
@@ -18,25 +18,26 @@ Título del sitio:  Depas con Andres
 Descripción corta: Alguien de tu lado para comprar, alquilar o vender tu depa
 
 =====================================================================
-3. GOOGLE (Yoast / Rank Math → editar la página Inicio)
+3. GOOGLE (SEOPress → editar la página Inicio)
 =====================================================================
 Título SEO:
-Depas con Andres | Asesor inmobiliario en Lima
-(Cambiado el 6 dic 2026. Antes: "Depas con Andres | Alguien de tu lado para comprar, alquilar o vender tu depa")
+Depas con Andres | Agente inmobiliario en Lima y Perú
+(Aprobado el 10 dic 2026. Antes: "Depas con Andres | Asesor inmobiliario en Lima")
 
 Meta descripción:
-Depas con Andres: asesor, agente inmobiliario registrado y creador de contenido. Te ayudo a comprar, invertir, alquilar o vender tu depa con números claros.
+Asesor y agente inmobiliario registrado en Lima y creador de contenido. Te ayudo a comprar, invertir, alquilar o vender tu departamento o casa.
 
 URL canónica: https://depasconandres.com/
+Idioma: es_PE (Ajustes → Generales → Idioma del sitio: Español de Perú).
 
 =====================================================================
 4. AL COMPARTIR – WhatsApp / Facebook / LinkedIn (pestaña "Social")
 =====================================================================
 Imagen:       og-inicio-v2-1200x630.jpg  (1200 x 630, está en este repo. Nombre nuevo
               a propósito: WhatsApp guarda la imagen vieja si se usa el mismo nombre)
-Texto alt:    Andrés Velarde, asesor e inversionista de Depas con Andres
+Texto alt:    Andrés Velarde, asesor, inversionista y creador de Depas con Andres
 Título:       Depas con Andres | Alguien de tu lado para tu depa
-Descripción:  Te ayudo a comprar, invertir, alquilar o vender tu depa. Te recomiendo lo que yo haría.
+Descripción:  Te ayudo a comprar, invertir, alquilar o vender tu departamento o casa en Lima.
 Twitter/X:    tarjeta "summary_large_image" (misma imagen y textos)
 
 =====================================================================
