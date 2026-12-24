@@ -1730,6 +1730,44 @@ html{overflow-x:hidden}
 (function(){if(!/(^|\.)depasconandres\.com$/.test(location.hostname))return;
 (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zqmi4mw8xg");})();
 </script>
+<script>
+/* Ronda 106 (20 dic 2026): guarda de dónde llegó la persona (la primera página que vio en esta visita)
+   para pasárselo a Calendly, al formulario y a Clarity. Mismo bloque en todas las páginas. Solo interno, no cambia nada de lo que se ve. */
+(function(){try{
+  var K='dca_origen',S=window.sessionStorage;
+  var nom=function(x){x=(x||'').toLowerCase();
+    if(/instagram|^ig$/.test(x))return 'Instagram';if(/tiktok/.test(x))return 'TikTok';
+    if(/facebook|^fb$/.test(x))return 'Facebook';if(/youtube|youtu\.be/.test(x))return 'YouTube';
+    if(/whatsapp|wa\.me/.test(x))return 'WhatsApp';if(/linkedin|lnkd/.test(x))return 'LinkedIn';
+    if(/beacons/.test(x))return 'Beacons';if(/google/.test(x))return 'Google';
+    if(/bing|yahoo|duckduckgo|ecosia/.test(x))return 'Otro buscador';
+    if(/chatgpt|openai|perplexity|gemini|claude|copilot/.test(x))return 'IA ('+x+')';
+    if(x==='directo')return 'Directo';if(x==='web')return 'Tu web';return x;};
+  var raw=S.getItem(K),o=null;
+  if(raw){try{o=JSON.parse(raw);}catch(e){o=null;}
+    if(!o||typeof o!=='object'){o={s:String(raw).toLowerCase().replace(/\s+/g,'-').slice(0,40),m:'',p:'',n:String(raw).slice(0,40)};S.setItem(K,JSON.stringify(o));}}
+  if(!o){
+    var q=new URLSearchParams(location.search),src=q.get('utm_source')||q.get('origen'),med=q.get('utm_medium');
+    if(!src){
+      var r=(document.referrer||'').toLowerCase(),h='';
+      try{h=new URL(document.referrer).hostname.toLowerCase();}catch(e){}
+      var lista=['chatgpt','perplexity','gemini','copilot','claude','instagram','facebook','tiktok','youtube','linkedin','whatsapp','beacons','bing','google'];
+      if(q.get('gclid')){src='google';med='anuncio';}
+      else if(q.get('fbclid')){src=/instagram/.test(r)?'instagram':'facebook';med='referral';}
+      else if(!h){src='directo';med='none';}
+      else if(/(^|\.)depasconandres\.com$/.test(h)){src='web';med='none';}
+      else{for(var i=0;i<lista.length;i++){if(r.indexOf(lista[i])>-1){src=lista[i];break;}}
+        if(!src)src=h.replace(/^(www|m|l|lm)\./,'');
+        med=(src==='google'||src==='bing')?'organic':'referral';}
+    }
+    src=String(src).toLowerCase().slice(0,40);
+    o={s:src,m:med||'',p:(location.pathname.replace(/\//g,'')||'inicio'),n:(med==='anuncio'?'Google Ads':nom(src))};
+    S.setItem(K,JSON.stringify(o));
+  }
+  window.dcaOrigen=o;
+  if(window.clarity){clarity('set','origen',o.s);if(o.p)clarity('set','entro_por',o.p);}
+}catch(e){}})();
+</script>
 </head>
 <body>
 <header class="dca-header">
